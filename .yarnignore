@@ -1,0 +1,39 @@
+# Source files
+src/
+lib/
+*.dart
+
+# Build outputs
+build/
+dist/
+out/
+.dart_tool/
+
+# Test files
+test/
+tests/
+__tests__/
+
+# Coverage
+coverage/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+
+# Documentation
+docs/
+*.md
+!README.md
+

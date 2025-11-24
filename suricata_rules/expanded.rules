@@ -1,0 +1,9 @@
+alert http any any -> any any (msg:"DEFKIT_HTTP_SQLI_LIKELY - possible SQL injection pattern"; content:"UNION SELECT"; nocase; sid:1001001; rev:1;)
+alert http any any -> any any (msg:"DEFKIT_HTTP_XSS_LIKELY - possible XSS payload"; content:"<script"; nocase; sid:1001002; rev:1;)
+alert http any any -> any any (msg:"DEFKIT_SUSPICIOUS_USER_AGENT - scanner UA"; http_header; content:"sqlmap"; nocase; sid:1001003; rev:1;)
+alert dns any any -> any any (msg:"DEFKIT_DNS_EXFIL_DETECT - long TXT record"; content:"|20|"; sid:1001004; rev:1;)
+alert http any any -> any any (msg:"DEFKIT_PHP_WEBSHELL_PATTERN - possible webshell"; content:"eval("; nocase; sid:1001005; rev:1;)
+# Additional educational rules
+alert http any any -> any any (msg:"DEFKIT_SUSP_ICMP_C2 - suspicious icmp-like pattern in http"; content:"PING"; nocase; sid:1001006; rev:1;)
+alert http any any -> any any (msg:"DEFKIT_JSON_ENUM_LEAK - possible ID enumeration"; pcre:"/"id"\s*:\s*\d{6,}/"; sid:1001007; rev:1;)
+alert http any any -> any any (msg:"DEFKIT_PHP_SHELL_FUNC - suspicious php function"; content:"base64_decode("; nocase; sid:1001008; rev:1;)

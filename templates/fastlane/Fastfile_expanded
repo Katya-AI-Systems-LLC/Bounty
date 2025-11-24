@@ -1,0 +1,30 @@
+default_platform(:ios)
+
+platform :ios do
+  desc "Build and upload a beta to TestFlight (requires FASTLANE_SESSION / API key)"
+  lane :beta do
+    capture_screenshots
+    build_app(scheme: "App", export_method: "app-store", clean: true)
+    upload_to_testflight(skip_waiting_for_build_processing: true)
+  end
+
+  desc "Release to App Store"
+  lane :release do
+    increment_build_number
+    build_app(scheme: "App", export_method: "app-store")
+    upload_to_app_store
+  end
+
+  desc "Run unit tests on device/simulator"
+  lane :ci_tests do
+    scan(scheme: "AppTests")
+  end
+end
+
+platform :mac do
+  desc "Build and notarize macOS app"
+  lane :notarize do
+    build_app(scheme: "App-mac")
+    notarize(username: ENV['APPLE_ID'], password: ENV['FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD'], bundle_id: "com.rechain.app")
+  end
+end

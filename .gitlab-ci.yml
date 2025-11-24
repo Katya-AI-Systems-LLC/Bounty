@@ -1,0 +1,63 @@
+stages:
+  - build
+  - test
+  - deploy
+
+variables:
+  FLUTTER_VERSION: "3.16.0"
+
+build:ios:
+  stage: build
+  image: macos-13
+  script:
+    - cd platforms/ios
+    - pod install
+    - xcodebuild -workspace BugBountyHunter.xcworkspace -scheme BugBountyHunter -configuration Release
+  artifacts:
+    paths:
+      - platforms/ios/build/
+
+build:android:
+  stage: build
+  image: android:latest
+  script:
+    - cd apps/bugbounty
+    - flutter build apk --release
+  artifacts:
+    paths:
+      - apps/bugbounty/build/app/outputs/flutter-apk/
+
+build:linux:
+  stage: build
+  image: ubuntu:22.04
+  script:
+    - apt-get update && apt-get install -y cmake g++ libgtk-3-dev
+    - cd platforms/linux
+    - ./build.sh
+  artifacts:
+    paths:
+      - platforms/linux/build/
+
+build:windows:
+  stage: build
+  image: windows:latest
+  script:
+    - cd platforms/windows
+    - .\build.ps1
+  artifacts:
+    paths:
+      - platforms/windows/build/
+
+test:
+  stage: test
+  image: ubuntu:22.04
+  script:
+    - cd apps/bugbounty
+    - flutter test
+
+deploy:
+  stage: deploy
+  script:
+    - echo "Deploying..."
+  only:
+    - main

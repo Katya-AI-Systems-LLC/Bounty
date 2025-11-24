@@ -1,0 +1,20 @@
+language: dart
+dart:
+  - stable
+
+os:
+  - linux
+  - osx
+
+before_script:
+  - cd apps/bugbounty
+  - flutter pub get
+
+script:
+  - flutter analyze
+  - flutter test
+  - flutter build apk --release
+
+after_success:
+  - bash <(curl -s https://codecov.io/bash)
+

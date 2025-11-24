@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Bug Bounty Hunter
+Comment=Cross-platform bug hunting, OSINT, and bug bounty management application
+Exec=bugbounty-hunter
+Icon=bugbounty-hunter
+Terminal=false
+Categories=Development;Security;
+MimeType=application/x-bugbounty;
+

@@ -1,0 +1,11 @@
+title: Suspicious File Upload Endpoint Access
+id: s1-0003
+status: experimental
+description: Detects unexpected usage patterns of upload endpoints from anomalous clients
+logsource:
+  product: webserver
+detection:
+  selection:
+    http.request.uri.path|contains: "/upload"
+  condition: selection
+level: medium

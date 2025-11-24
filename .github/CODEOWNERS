@@ -1,0 +1,25 @@
+# Code owners for the project
+# Each line is a file pattern followed by one or more owners
+
+# Global owners
+* @your-username
+
+# Flutter app
+/apps/bugbounty/ @your-username @team-flutter
+
+# Core services
+/apps/bugbounty/lib/core/services/ @your-username @team-backend
+
+# Core widgets
+/apps/bugbounty/lib/core/widgets/ @your-username @team-frontend
+
+# Documentation
+/docs/ @your-username @team-docs
+
+# CI/CD
+/.github/ @your-username @team-devops
+/.gitlab-ci.yml @your-username @team-devops
+
+# Scripts
+/scripts/ @your-username @team-devops
+

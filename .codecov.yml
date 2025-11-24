@@ -1,0 +1,27 @@
+codecov:
+  token: # Add your Codecov token here
+  bot: false
+  ci:
+    - github-actions
+    - gitlab
+    - bitbucket
+    - circleci
+
+coverage:
+  precision: 2
+  round: down
+  range: "70...100"
+  status:
+    project:
+      default:
+        target: 80%
+        threshold: 1%
+    patch:
+      default:
+        target: 60%
+
+comment:
+  layout: "reach,diff,flags,tree"
+  behavior: default
+  require_changes: false
+

@@ -1,0 +1,14 @@
+[package]
+name = "bugbounty-hunter"
+version = "1.0.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "Cross-platform bug hunting, OSINT, and bug bounty management application"
+license = "MIT"
+
+[dependencies]
+# Add Rust dependencies here if needed
+
+[dev-dependencies]
+# Add Rust dev dependencies here if needed
+

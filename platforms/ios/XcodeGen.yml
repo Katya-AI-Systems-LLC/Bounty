@@ -1,0 +1,21 @@
+name: QuantumMesh
+options:
+  bundleIdPrefix: com.quantummesh
+  deploymentTarget:
+    iOS: "15.0"
+  developmentLanguage: en
+
+targets:
+  QuantumMesh:
+    type: application
+    platform: iOS
+    sources:
+      - path: src
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.quantummesh.app
+      INFOPLIST_FILE: Info.plist
+      SWIFT_VERSION: "5.9"
+    dependencies:
+      - framework: QuantumMeshCore.framework
+        embed: true
+

@@ -1,0 +1,11 @@
+title: Suspicious High-Volume Login Attempts (Example)
+id: s1-0001
+status: experimental
+description: Detects high rate of failed logins from same IP within a minute
+logsource:
+  product: nginx
+detection:
+  selection:
+    message|contains: "login failed"
+  condition: selection
+level: high

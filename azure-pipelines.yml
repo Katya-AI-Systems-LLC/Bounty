@@ -1,0 +1,33 @@
+trigger:
+  branches:
+    include:
+      - main
+      - develop
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  FLUTTER_VERSION: 'stable'
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.x'
+    displayName: 'Use Python 3.x'
+
+  - script: |
+      git clone -b $(FLUTTER_VERSION) https://github.com/flutter/flutter.git
+      export PATH="$PATH:`pwd`/flutter/bin"
+      cd apps/bugbounty
+      flutter pub get
+      flutter analyze
+      flutter test
+      flutter build apk --release
+    displayName: 'Build and Test'
+
+  - task: PublishBuildArtifacts@1
+    inputs:
+      pathToPublish: 'apps/bugbounty/build/app/outputs/flutter-apk'
+      artifactName: 'apk'
+

@@ -1,0 +1,13 @@
+title: SQL Error Pattern in Response Body (Example)
+id: s1-0002
+status: experimental
+description: Detects database error strings in HTTP response bodies (stack traces)
+logsource:
+  product: webserver
+detection:
+  selection:
+    http.response.body|contains:
+      - "SQL syntax"
+      - "SQLException"
+  condition: selection
+level: medium

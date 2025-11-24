@@ -1,0 +1,24 @@
+{
+  "name": "bugbounty-hunter",
+  "version": "1.0.0",
+  "description": "Cross-platform bug hunting, OSINT, and bug bounty management application",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "keywords": [
+    "bug-bounty",
+    "osint",
+    "security",
+    "flutter",
+    "dart"
+  ],
+  "author": "Your Name <your.email@example.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0"
+  }
+}
+

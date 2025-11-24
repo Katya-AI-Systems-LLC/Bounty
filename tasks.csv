@@ -1,0 +1,8 @@
+id,title,category,points,description,tooling
+T1,Web: SQL Injection (low),web,100,"Identify and exploit a SQL injection in a vulnerable endpoint to extract user data.","sqlmap, Burp"
+T2,Web: Auth Bypass (medium),web,200,"Find an authentication bypass via insecure direct object references or flawed session handling.","Burp, curl"
+T3,Binary: Reverse & Patch (hard),binary,400,"Reverse a stripped ELF, find a license check and patch it to obtain the flag.","Ghidra, radare2"
+T4,Network: MitM & Exfil (medium),network,200,"Perform ARP spoofing in an isolated lab to capture credentials leaked over plaintext protocols.","ettercap, Wireshark"
+T5,Forensics: Disk/Memory (medium),forensics,250,"Analyze a disk image and memory dump to locate artifacts and the flag.","volatility, sleuthkit"
+T6,OSINT / Recon (low),osint,80,"Gather public information to find a hidden subdomain and a seeded flag in a pastebin.","amass, theHarvester"
+T7,PrivEsc: Linux SUID (hard),privilege_escalation,500,"Exploit an SUID misconfiguration to escalate to root and read /root/flag.txt.","linpeas, manual audit"

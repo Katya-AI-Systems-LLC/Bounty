@@ -1,0 +1,1 @@
+This disk image contains artifacts. Search for 'RECHAIN{forensics_find_flag_2025}' in the provided files.

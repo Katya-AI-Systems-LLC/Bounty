@@ -1,0 +1,24 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# Run Flutter linter and formatter
+if [ -d "apps/bugbounty" ]; then
+  echo "Running Flutter linter and formatter..."
+  cd apps/bugbounty
+  flutter analyze || exit 1
+  flutter format --set-exit-if-changed . || exit 1
+  cd ../..
+fi
+
+# Run Prettier if package.json exists
+if [ -f "package.json" ]; then
+  echo "Running Prettier..."
+  npx prettier --check . || exit 1
+fi
+
+# Run ESLint if .eslintrc.json exists
+if [ -f ".eslintrc.json" ]; then
+  echo "Running ESLint..."
+  npx eslint . || exit 1
+fi
+

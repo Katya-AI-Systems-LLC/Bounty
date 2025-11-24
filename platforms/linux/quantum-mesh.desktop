@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Quantum Mesh
+Comment=Quantum Mesh Network Application
+Exec=quantum-mesh
+Icon=quantum-mesh
+Terminal=false
+Categories=Network;Communication;
+StartupNotify=true
+

@@ -1,0 +1,105 @@
+type Program {
+  id: ID!
+  name: String!
+  platform: Platform!
+  url: String!
+  reports: [Report!]!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type Report {
+  id: ID!
+  title: String!
+  description: String!
+  severity: Severity!
+  status: Status!
+  program: Program!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type OSINTResult {
+  id: ID!
+  query: String!
+  type: OSINTType!
+  results: [String!]!
+  createdAt: String!
+}
+
+enum Platform {
+  HACKERONE
+  BUGCROWD
+  INTIGRITI
+}
+
+enum Severity {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+  INFO
+}
+
+enum Status {
+  NEW
+  TRIAGED
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum OSINTType {
+  SUBDOMAIN
+  DNS
+  PORT
+  SSL
+  WHOIS
+  EMAIL
+  SOCIAL
+  BREACH
+}
+
+type Query {
+  programs: [Program!]!
+  program(id: ID!): Program
+  reports: [Report!]!
+  report(id: ID!): Report
+  osintResults: [OSINTResult!]!
+  osintResult(id: ID!): OSINTResult
+}
+
+type Mutation {
+  createProgram(input: ProgramInput!): Program!
+  updateProgram(id: ID!, input: ProgramInput!): Program!
+  deleteProgram(id: ID!): Boolean!
+
+  createReport(input: ReportInput!): Report!
+  updateReport(id: ID!, input: ReportInput!): Report!
+  deleteReport(id: ID!): Boolean!
+
+  createOSINTSearch(input: OSINTInput!): OSINTResult!
+}
+
+type Subscription {
+  reportUpdated: Report!
+  programUpdated: Program!
+}
+
+input ProgramInput {
+  name: String!
+  platform: Platform!
+  url: String!
+}
+
+input ReportInput {
+  title: String!
+  description: String!
+  severity: Severity!
+  programId: ID!
+}
+
+input OSINTInput {
+  query: String!
+  type: OSINTType!
+}

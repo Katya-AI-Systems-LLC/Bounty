@@ -1,0 +1,19 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# Validate commit message format
+commit_msg=$(cat "$1")
+
+# Check minimum length
+if [ ${#commit_msg} -lt 10 ]; then
+  echo "Error: Commit message is too short (min 10 characters)."
+  exit 1
+fi
+
+# Optional: Enforce conventional commits
+# if ! echo "$commit_msg" | grep -Eq "^(feat|fix|docs|style|refactor|test|chore|perf|build|ci|revert)(\(.+\))?: .{1,50}"; then
+#   echo "Error: Commit message does not follow conventional commit format."
+#   echo "Example: feat(scope): Add new feature"
+#   exit 1
+# fi
+

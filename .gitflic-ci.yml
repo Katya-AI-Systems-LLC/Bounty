@@ -1,0 +1,47 @@
+stages:
+  - build
+  - test
+  - analyze
+
+variables:
+  FLUTTER_VERSION: "3.16.0"
+
+before_script:
+  - apt-get update -qq
+  - apt-get install -y -qq git unzip wget
+  - git clone https://github.com/flutter/flutter.git -b $FLUTTER_VERSION
+  - export PATH="$PATH:`pwd`/flutter/bin"
+  - flutter doctor
+  - flutter pub get
+
+build:
+  stage: build
+  script:
+    - flutter build apk --release
+    - flutter build ios --release --no-codesign
+    - flutter build web --release
+  artifacts:
+    paths:
+      - build/app/outputs/flutter-apk/
+      - build/ios/iphoneos/
+      - build/web/
+    expire_in: 1 week
+  only:
+    - main
+    - develop
+
+test:
+  stage: test
+  script:
+    - flutter test
+  artifacts:
+    paths:
+      - coverage/
+    expire_in: 1 week
+
+analyze:
+  stage: analyze
+  script:
+    - flutter analyze
+  allow_failure: false
+

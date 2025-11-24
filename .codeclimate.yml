@@ -1,0 +1,23 @@
+version: "2"
+plugins:
+  eslint:
+    enabled: true
+    channel: "eslint-8"
+  dartanalyzer:
+    enabled: true
+  duplication:
+    enabled: true
+    config:
+      languages:
+        - dart
+        - javascript
+        - typescript
+  fixme:
+    enabled: true
+exclude_patterns:
+  - "**/node_modules/"
+  - "**/build/"
+  - "**/.dart_tool/"
+  - "**/coverage/"
+  - "**/test/"
+

@@ -1,0 +1,39 @@
+name: bugbounty-hunter
+version: '1.0.0'
+summary: Cross-platform bug hunting and bug bounty management application
+description: |
+  Bug Bounty Hunter is a comprehensive application for managing bug bounty programs,
+  conducting OSINT research, and tracking security vulnerabilities.
+
+grade: stable
+confinement: strict
+
+base: core22
+
+apps:
+  bugbounty-hunter:
+    command: bugbounty-hunter
+    plugs:
+      - network
+      - network-bind
+      - desktop
+      - desktop-legacy
+      - wayland
+      - x11
+      - opengl
+      - pulseaudio
+      - home
+
+parts:
+  bugbounty-hunter:
+    plugin: cmake
+    source: ../../
+    build-packages:
+      - cmake
+      - g++
+      - libgtk-4-dev
+      - libglib2.0-dev
+    stage-packages:
+      - libgtk-4-1
+      - libglib2.0-0
+

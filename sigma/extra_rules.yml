@@ -1,0 +1,39 @@
+title: Web Shell Upload Detection (Example)
+id: s-extra-0001
+status: experimental
+description: Detect potential web shell upload activity via suspicious POST to typical upload endpoints.
+logsource:
+  product: webserver
+detection:
+  selection:
+    http.request.method: "POST"
+    http.request.uri.path|contains: "/upload"
+    http.request.headers.content_type|contains: "multipart/form-data"
+  condition: selection
+level: high
+
+---
+title: Large Data Exfil via HTTP (Example)
+id: s-extra-0002
+status: experimental
+description: Detect unusually large POST bodies to external hosts which may indicate exfiltration.
+logsource:
+  product: webproxy
+detection:
+  selection:
+    http.request.body.size: ">5000000"
+  condition: selection
+level: high
+
+---
+title: Repeated 401s Then Success (Credential Stuffing) (Example)
+id: s-extra-0003
+status: experimental
+description: Detect pattern of multiple failed authentication attempts followed by a success from same IP.
+logsource:
+  product: nginx
+detection:
+  selection:
+    http.response.status_code: [401, 403]
+  condition: selection
+level: high

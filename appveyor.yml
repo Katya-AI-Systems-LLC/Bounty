@@ -1,0 +1,20 @@
+version: 1.0.{build}
+image: Visual Studio 2019
+
+environment:
+  FLUTTER_VERSION: stable
+
+install:
+  - git clone -b %FLUTTER_VERSION% https://github.com/flutter/flutter.git
+  - set PATH=%PATH%;%CD%\flutter\bin
+  - cd apps/bugbounty
+  - flutter pub get
+
+build_script:
+  - cd apps/bugbounty
+  - flutter analyze
+  - flutter test
+  - flutter build apk --release
+
+test: off
+

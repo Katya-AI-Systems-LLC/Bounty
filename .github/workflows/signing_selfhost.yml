@@ -1,0 +1,39 @@
+name: Self-hosted Build & Sign
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  macos_sign:
+    name: macOS build & notarize (self-hosted)
+    runs-on: [self-hosted, macos]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Ruby & Fastlane
+        run: |
+          gem install fastlane -NV || true
+      - name: Build & Notarize
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          FASTLANE_PASSWORD: ${{ secrets.FASTLANE_PASSWORD }}
+          FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD: ${{ secrets.FASTLANE_APP_SPEC }}
+        run: |
+          cd templates/fastlane
+          fastlane notarize || echo "fastlane placeholder - requires runner environment"
+
+  windows_sign:
+    name: Windows build & sign (self-hosted)
+    runs-on: [self-hosted, windows]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build via MSBuild (placeholder)
+        shell: powershell
+        run: |
+          Write-Host "Run MSBuild and produce artifact"
+      - name: Sign executable (placeholder)
+        shell: powershell
+        run: |
+          # Example: signtool sign /f $env:WIN_PFX /p $env:WIN_PFX_PWD /tr http://timestamp.digicert.com /td sha256 /fd sha256 path\to\app.exe
+          echo "Signing placeholder - ensure PFX is available on runner and secrets WIN_PFX_PATH and WIN_PFX_PWD are set"

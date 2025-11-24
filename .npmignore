@@ -1,0 +1,59 @@
+# Source files
+src/
+lib/
+*.dart
+
+# Build outputs
+build/
+dist/
+out/
+.dart_tool/
+
+# Test files
+test/
+tests/
+__tests__/
+*.test.js
+*.spec.js
+
+# Coverage
+coverage/
+.nyc_output/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+.travis.yml
+.circleci/
+appveyor.yml
+
+# Documentation
+docs/
+*.md
+!README.md
+
+# Scripts
+scripts/
+
+# Config files
+*.config.js
+*.config.json
+tsconfig.json
+.eslintrc.json
+.prettierrc
+

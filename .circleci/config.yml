@@ -1,0 +1,35 @@
+version: 2.1
+
+jobs:
+  build:
+    docker:
+      - image: cirrusci/flutter:stable
+    steps:
+      - checkout
+      - run:
+          name: Install dependencies
+          command: |
+            cd apps/bugbounty
+            flutter pub get
+      - run:
+          name: Analyze code
+          command: |
+            cd apps/bugbounty
+            flutter analyze
+      - run:
+          name: Run tests
+          command: |
+            cd apps/bugbounty
+            flutter test
+      - run:
+          name: Build APK
+          command: |
+            cd apps/bugbounty
+            flutter build apk --release
+
+workflows:
+  version: 2
+  build_and_test:
+    jobs:
+      - build
+

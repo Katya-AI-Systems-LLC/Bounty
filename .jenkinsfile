@@ -1,0 +1,46 @@
+pipeline {
+    agent any
+
+    environment {
+        FLUTTER_VERSION = 'stable'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Setup') {
+            steps {
+                sh 'cd apps/bugbounty && flutter pub get'
+            }
+        }
+
+        stage('Analyze') {
+            steps {
+                sh 'cd apps/bugbounty && flutter analyze'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'cd apps/bugbounty && flutter test'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'cd apps/bugbounty && flutter build apk --release'
+            }
+        }
+    }
+
+    post {
+        always {
+            cleanWs()
+        }
+    }
+}
+

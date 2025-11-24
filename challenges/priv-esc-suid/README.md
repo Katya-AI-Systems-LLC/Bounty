@@ -1,0 +1,1 @@
+PrivEsc challenge: container simulates a machine with SUID binary requiring local privilege escalation. In this training build, a file /priv/flag contains the flag.

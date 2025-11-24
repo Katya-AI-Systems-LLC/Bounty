@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.pub-cache/
+.packages/
+
+# Build outputs
+build/
+dist/
+out/
+.dart_tool/
+
+# Generated files
+*.g.dart
+*.freezed.dart
+*.mocks.dart
+
+# Coverage
+coverage/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Git
+.git/
+

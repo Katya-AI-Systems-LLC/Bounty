@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bugbounty-hunter
+    volumes:
+      - .:/app
+    ports:
+      - "8080:8080"
+    environment:
+      - FLUTTER_ENV=development
+    command: flutter run
+
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bugbounty-hunter-test
+    volumes:
+      - .:/app
+    command: flutter test
+
+  analyze:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bugbounty-hunter-analyze
+    volumes:
+      - .:/app
+    command: flutter analyze

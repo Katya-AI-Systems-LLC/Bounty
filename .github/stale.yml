@@ -1,0 +1,37 @@
+# Configuration for probot-stale
+
+# Number of days of inactivity before an issue or PR becomes stale
+daysUntilStale: 60
+
+# Number of days of inactivity before a stale issue or PR is closed
+daysUntilClose: 7
+
+# Issues or PRs with these labels will never be considered stale
+exemptLabels:
+  - pinned
+  - security
+  - "good first issue"
+
+# Label to use when marking as stale
+staleLabel: stale
+
+# Comment to post when marking as stale
+markComment: >
+  This issue has been automatically marked as stale because it has not had
+  recent activity. It will be closed if no further activity occurs. Thank you
+  for your contributions.
+
+# Comment to post when closing a stale issue or PR
+closeComment: >
+  This issue has been automatically closed due to inactivity. If you believe
+  this was closed in error, please reopen it.
+
+# Set to true to ignore issues in a project (defaults to false)
+exemptProjects: false
+
+# Set to true to ignore issues in a milestone (defaults to false)
+exemptMilestones: false
+
+# Set to true to ignore issues with an assignee (defaults to false)
+exemptAssignees: false
+

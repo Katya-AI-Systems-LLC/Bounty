@@ -1,0 +1,11 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# Run Flutter tests before pushing
+if [ -d "apps/bugbounty" ]; then
+  echo "Running Flutter tests..."
+  cd apps/bugbounty
+  flutter test || exit 1
+  cd ../..
+fi
+

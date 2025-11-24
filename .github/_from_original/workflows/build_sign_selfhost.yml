@@ -1,0 +1,40 @@
+name: Build & Sign (self-hosted)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    name: macOS build & notarize
+    runs-on: self-hosted
+    if: runner.os == 'macOS' || runner.labels contains 'macos'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Ruby & Fastlane
+        run: |
+          brew install ruby || true
+          gem install fastlane -NV || true
+      - name: Build & Notarize (Fastlane)
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD: ${{ secrets.FASTLANE_PASS }}
+        run: |
+          cd templates/fastlane || true
+          fastlane beta || echo "fastlane placeholder"
+
+  build-windows:
+    name: Windows build & sign
+    runs-on: self-hosted
+    if: runner.os == 'Windows' || runner.labels contains 'windows'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (MSBuild placeholder)
+        shell: powershell
+        run: |
+          Write-Host "Build placeholder - run msbuild or dotnet build here"
+      - name: Sign executable (placeholder)
+        shell: powershell
+        run: |
+          Write-Host "Sign placeholder - use signtool with PFX stored in secrets"
