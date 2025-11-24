@@ -10,7 +10,7 @@ jobs:
     name: macOS build & notarize (self-hosted)
     runs-on: [self-hosted, macos]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Set up Ruby & Fastlane
         run: |
           gem install fastlane -NV || true
@@ -27,7 +27,7 @@ jobs:
     name: Windows build & sign (self-hosted)
     runs-on: [self-hosted, windows]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Build via MSBuild (placeholder)
         shell: powershell
         run: |
