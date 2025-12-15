@@ -39,13 +39,13 @@ jobs:
         run: flutter build web --release
 
       - name: Upload APK
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v6
         with:
           name: apk
           path: build/app/outputs/flutter-apk/app-release.apk
 
       - name: Upload Web
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v6
         with:
           name: web
           path: build/web/
